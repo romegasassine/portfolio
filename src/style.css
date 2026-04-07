@@ -191,7 +191,7 @@ a {
   flex: 0 0 auto;
   width: 30px;
   height: 30px;
-  background: url("../public/assets/icons8-books-30.png") center / contain no-repeat;
+  background: url("/assets/icons8-books-30.png") center / contain no-repeat;
   content: "";
   filter: brightness(0) saturate(100%) invert(77%) sepia(18%) saturate(725%) hue-rotate(65deg) brightness(88%) contrast(86%);
 }
