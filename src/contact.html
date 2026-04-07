@@ -2,20 +2,21 @@
   <head>
     <title>rachid sassine's site</title>
     <link rel="stylesheet" href="style.css">
+    <script src="leaves-background.js" defer></script>
   </head>
   <body>
     <div class="nav site-header">
       <div class="header-links">
         <h2>Rachid Sassine</h2>
         <a class="social-link" href="https://github.com/romegasassine" target="_blank" rel="noopener noreferrer" aria-label="Github">
-          <img src="/assets/github-icon.svg" alt="" width="24" height="24">
+          <img src="assets/github-icon.svg" alt="" width="24" height="24">
         </a>
         <a class="social-link" href="https://linkedin.com/in/rachid-raphael-sassine-920621204/" target="_blank" rel="noopener noreferrer" aria-label="Linkedin">
-          <img src="/assets/icons8-linkedin.svg" alt="" width="24" height="24">
+          <img src="assets/icons8-linkedin.svg" alt="" width="24" height="24">
         </a>
         <a class="resume-button" href="/resume/Rachid Raphael Sassine.pdf" download>Download Resume</a>
       </div>
-      <nav class="page-nav">
+      <nav class="page-nav" aria-label="Primary">
         <ul>
           <li><a href="index.html">Home</a></li>
           <li><a href="about.html">About Me</a></li>
@@ -25,15 +26,17 @@
       </nav>
     </div>
 
-    <div class="page-title">
-      <h2>{how to contact me}</h2>
+    <div class="container">
+      <div class="page-title">
+        <h2>{how to contact me}</h2>
+      </div>
+      <form class="contact-form" target="_blank" action="https://formsubmit.co/rsassine325@gmail.com" method="POST">
+        <input type="text" name="name" placeholder="Full Name" required>
+        <input type="email" name="email" placeholder="Email Address" required>
+        <textarea placeholder="Your Message" name="message" rows="10" required></textarea>
+        <button type="submit">Submit Form</button>
+      </form>
     </div>
-    <form class="contact-form" target="_blank" action="https://formsubmit.co/rsassine325@gmail.com" method="POST">
-      <input type="text" name="name" placeholder="Full Name" required>
-      <input type="email" name="email" placeholder="Email Address" required>
-      <textarea placeholder="Your Message" name="message" rows="10" required></textarea>
-      <button type="submit">Submit Form</button>
-    </form>
     <footer>
       <p>Rachid Sassine</p>
     </footer>

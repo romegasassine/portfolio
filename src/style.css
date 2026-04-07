@@ -4,11 +4,64 @@ html {
 
 body {
   display: flex;
+  position: relative;
   flex-direction: column;
   min-height: 100vh;
   background-color: #746858;
   color: white;
   font-family: "Input Mono", monospace;
+}
+
+body > :not(.falling-leaves) {
+  position: relative;
+  z-index: 1;
+}
+
+.falling-leaves {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.falling-leaf {
+  position: absolute;
+  top: var(--leaf-start-y);
+  left: var(--leaf-start-x);
+  width: var(--leaf-size);
+  height: calc(var(--leaf-size) * 0.58);
+  border-radius: 80% 0 80% 0;
+  background: #8ec186;
+  opacity: var(--leaf-opacity);
+  transform: translate3d(0, 0, 0) rotate(var(--leaf-rotation));
+  animation: leaf-fall var(--leaf-duration) linear var(--leaf-delay) infinite;
+}
+
+.falling-leaf::after {
+  position: absolute;
+  top: 48%;
+  left: 12%;
+  width: 76%;
+  height: 1px;
+  background: rgba(255, 255, 255, 0.35);
+  content: "";
+  transform: rotate(-18deg);
+  transform-origin: left center;
+}
+
+@keyframes leaf-fall {
+  0% {
+    transform: translate3d(0, 0, 0) rotate(var(--leaf-rotation));
+  }
+
+  50% {
+    transform: translate3d(calc((var(--leaf-drift-x) * 0.5) + var(--leaf-sway)), calc(var(--leaf-drift-y) * 0.48), 0) rotate(calc(var(--leaf-rotation) + 210deg));
+  }
+
+  100% {
+    transform: translate3d(var(--leaf-drift-x), var(--leaf-drift-y), 0) rotate(calc(var(--leaf-rotation) + 430deg));
+  }
 }
 
 a {
@@ -105,6 +158,11 @@ a {
   color: #8ec186;
 }
 
+.page-nav a:focus-visible {
+  outline: 3px solid #8ec186;
+  outline-offset: 3px;
+}
+
 .page-title h2{
   color: #8ec186;
   text-align: center;
@@ -133,10 +191,26 @@ a {
   box-sizing: border-box;
   width: 100%;
   font: inherit;
+  font-size: 1rem;
+  line-height: 1.5;
+}
+
+.contact-form input,
+.contact-form textarea {
+  padding: 0.5rem 0.625rem;
+  border: 1px solid white;
+  background: transparent;
+  color: white;
+}
+
+.contact-form input::placeholder,
+.contact-form textarea::placeholder {
+  color: rgba(255, 255, 255, 0.72);
 }
 
 .contact-form button {
   border: 0;
+  padding: 0.5rem 0.625rem;
   background-color: #8ec186;
   color: white;
   cursor: pointer;
@@ -212,4 +286,35 @@ footer {
 .review-disclaimer {
   margin-top: 125px;
   text-align: center;
+}
+
+@media (max-width: 720px) {
+  .site-header {
+    flex-direction: column;
+    gap: 1.25rem;
+  }
+
+  .header-links {
+    flex-wrap: wrap;
+  }
+}
+
+@media (max-width: 480px) {
+  .page-nav ul {
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 0.5rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .social-link,
+  .resume-button,
+  .contact-form button {
+    transition: none;
+  }
+
+  .falling-leaf {
+    animation: none;
+  }
 }
